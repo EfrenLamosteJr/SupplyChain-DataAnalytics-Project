@@ -56,9 +56,11 @@ When I first got `DataCoSupplyChainDataset - RAW.csv`, I opened it in Excel to e
 ---
 
 ### Step 2: Building & Normalizing the Database in MySQL
-Once my Excel file (`DataCoSupplyChainDataset_WorkingFile.csv`) was clean and my table plan was ready, I moved into MySQL (`SQL_Files/SQL_WORKPLACE.sql` and `supply_chain_databaseVf.zip`) using a three database workflow:
-* **Original Staging Database:** I imported my cleaned Excel file into an untouched original database so I always had a safe backup to fall back on.
-* **Working Database:** I copied the raw table into a separate working database where I built my seven normalized tables and connected them using Primary Keys and Foreign Keys. I ran into a few mistakes while setting up the keys and constraints here, which helped me learn how to troubleshoot and fix relational errors safely without risking my original data:
+![SQL Cleaning and Table Creation](Image/Sql_TableCreation.png)
+
+Once my Excel file (`DataCoSupplyChainDataset_WorkingFile.csv`) was clean and my table plan was ready, I moved into MySQL (`SQL_Files/SQL_WORKPLACE.sql` and `supply_chain_databaseVf.zip`) to clean further and split the single table into relational tables:
+* **Original Staging Table (`datacosupplychaindataset`):** I imported my cleaned Excel file into a single untouched table inside `supply_chain_database` so I always had an original backup copy.
+* **Working Table (`datacosupplychaindataset_wt`) & Table Normalization:** Inside the same database, I duplicated the original table into a working table (`datacosupplychaindataset_wt`) where I fixed remaining data issues safely. From there, I created and tested my seven normalized tables connected with Primary Keys and Foreign Keys until everything was accurate:
   * **`customers_info`:** `customer_id` (PK), `customer_fname`, `customer_lname`, `customer_segment`, `customer_street`, `customer_city`, `customer_state`, `customer_country`, `customer_zipcode`, `latitude`, `longitude`
   * **`orders_info`:** `order_id` (PK), `order_customer_id` (FK), `order_shipping_id` (FK), `order_date`, `order_status`, `type`, `market`, `order_region`, `order_country`, `order_state`, `order_city`
   * **`order_item_info`:** `order_item_id` (PK), `order_id` (FK), `product_card_id` (FK), `order_item_quatity`, `order_item_product_price`, `sales`, `order_item_discount`, `order_item_discount_rate`, `order_item_total`, `order_item_profit_ratio`, `benifit_per_order`
@@ -66,7 +68,7 @@ Once my Excel file (`DataCoSupplyChainDataset_WorkingFile.csv`) was clean and my
   * **`products_category`:** `category_id` (PK), `category_name`
   * **`departments_info`:** `department_id` (PK), `department_name`
   * **`shipping_info`:** `shipping_id` (PK), `shipping_date`, `shipping_mode`, `delivery_status`, `days_shipping_real`, `days_shipment_scheduled`, `late_delivery_risk`
-* **Final Production Database (`supply_chain_databaseVf`):** After finalizing and testing all tables in my working space, I saved the clean, formatted tables into a final database dedicated strictly to Power BI.
+* **Final Production Database (`supply_chain_databaseVf`):** Once all seven tables were finalized and verified inside my working space, I saved the clean, formatted tables into a separate final database (`supply_chain_databaseVf`) dedicated strictly to Power BI visualization.
 
 > **What I Learned:** Separating my SQL work into an untouched backup, a working sandbox, and a final production database gave me the freedom to experiment, make mistakes, and fix them without fear of breaking the source data.
 
@@ -90,7 +92,8 @@ With my SQL tables cleaned and formatted, I connected Power BI (`PowerBI_Files/S
 SupplyChain-DataAnalytics-Project/
 ├── Image/
 │   ├── Demographic_Dashboard.png            # Demographic & Geographic Performance dashboard preview
-│   └── Relationship_Tables.png              # Power BI relational schema and cardinality diagram
+│   ├── Relationship_Tables.png              # Power BI relational schema and cardinality diagram
+│   └── Sql_TableCreation.png                # MySQL Workbench data cleaning and table creation script
 ├── PowerBI_Files/
 │   └── Supply_Chain_Project.pbix            # Power BI report, data model, and DAX measures
 ├── SQL_Files/
